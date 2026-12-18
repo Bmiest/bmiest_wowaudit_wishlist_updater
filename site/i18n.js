@@ -178,6 +178,8 @@ const I18N = {
     qeslot_Shield: "Shield",
 
     couldNotLoadLatest: "Could not load the latest run: {msg}",
+    pausedTitle: "Updates paused",
+    pausedText: "Since {when} the wishlists are not refreshed or uploaded to WoWAudit. The latest run below stays as it was.",
     couldNotLoadRun: "Could not load that run: {msg}",
     invalidRunId: "\"{id}\" is not a valid run id.",
     indexFormat: "The run data isn't in the expected format.",
@@ -352,6 +354,8 @@ const I18N = {
     qeslot_Shield: "Schild",
 
     couldNotLoadLatest: "Kon de laatste run niet laden: {msg}",
+    pausedTitle: "Updates gepauzeerd",
+    pausedText: "Sinds {when} worden de wishlists niet meer vernieuwd of naar WoWAudit gestuurd. De laatste run hieronder blijft zoals hij was.",
     couldNotLoadRun: "Kon die run niet laden: {msg}",
     invalidRunId: "\"{id}\" is geen geldige run-id.",
     indexFormat: "De rundata heeft niet het verwachte formaat.",

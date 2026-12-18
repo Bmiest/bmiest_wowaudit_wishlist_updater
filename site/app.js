@@ -815,9 +815,21 @@ function pageHead() {
   return h("div", { className: "ph" }, [h("div", { className: "ph__row" }, kids), h("p", { className: "ph__lead", text: t("lead") })]);
 }
 
-/** Load errors, the viewing banner, run errors, skips and the pipeline's warnings. */
+// The scheduled update workflow is disabled (gh workflow disable) since this date. Set to null
+// when it is enabled again, and the notice goes away.
+const UPDATES_PAUSED_SINCE = "2026-12-18";
+
+/** The paused notice, load errors, the viewing banner, run errors, skips and the pipeline's warnings. */
 function alerts() {
   const out = h("div", { className: "alerts" });
+  if (UPDATES_PAUSED_SINCE) {
+    out.appendChild(h("div", { className: "alert", attrs: { role: "status" } }, [
+      h("span", { className: "alert__text" }, [
+        h("b", { text: t("pausedTitle") }),
+        h("span", { text: t("pausedText", { when: new Date(`${UPDATES_PAUSED_SINCE}T12:00:00Z`).toLocaleDateString(locale(), { day: "numeric", month: "long", timeZone: "Europe/Brussels" }) }) }),
+      ]),
+    ]));
+  }
   if (S.error) out.appendChild(h("div", { className: "alert alert--error", attrs: { role: "alert" } }, [icon("warn"), h("span", { text: S.error })]));
   if (S.data && S.latest && !isLatest()) {
     out.appendChild(h("div", { className: "alert alert--view" }, [
